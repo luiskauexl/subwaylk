@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10203b">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' https://cdn.discordapp.com; connect-src 'self' https://veloxon-brasil.hyzecloud.app wss://veloxon-brasil.hyzecloud.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/play/velox.webp">
+<link rel="preload" as="font" href="/play/BarlowCondensed_700Bold_Italic.ttf" crossorigin>
+<link rel="stylesheet" href="/play/style.css">
+<title>Jogar Web • Velox SP+</title>
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+<path id="play" d="M6 3 21 12 6 21Z" fill="currentColor"/>
+<path id="pause" d="M6 4h3v16H6zm9 0h3v16h-3z" fill="currentColor"/>
+<path id="home" d="M20 12H4m7-7-7 7 7 7"/>
+<path id="shirt" d="M9 3 2 6l2 6 2-1v10h12V11l2 1 2-6-7-3a3 3 0 0 1-6 0z"/>
+<path id="sound" d="M3 9v6h4l5 4V5L7 9zm13 0q3 3 0 6m3-9q6 6 0 12"/>
+<path id="mute" d="M3 9v6h4l5 4V5L7 9zm13 1 5 5m0-5-5 5"/>
+<path id="bot" d="M12 3v4M9 3h6M2 13h2m16 0h2M6 7h12q2 0 2 2v9q0 2-2 2H6q-2 0-2-2V9q0-2 2-2zM9 12v2m6-2v2"/>
+<path id="users" d="M2 20a6.5 5.5 0 0 1 13 0M8.5 4a3.7 3.7 0 1 0 .01 0m7 0a3.8 3.8 0 0 1 0 7.4m1 3q5 .6 5 5.6"/>
+<path id="pin" d="M12 22Q4 14 4 10a8 8 0 0 1 16 0q0 4-8 12zM12 7a2.6 2.6 0 1 0 .1 0"/>
+<path id="solo" d="M8 6h8l2 4 4 2m-11-6-2 7 5 2-1 6m-4-8-3 4H2m0-7h3m8-8h1"/>
+<path id="help" d="M8 8a4 4 0 1 1 6 3.5q-2 1-2 3M12 19v.15" stroke-width="3"/>
+<path id="x" d="m6 6 12 12m0-12L6 18"/>
+</defs></svg>
+<main id="app">
+ <canvas id="world" aria-label="Pista de Barcelona. Deslize para os lados, para cima e para baixo."></canvas>
+ <div id="glow"></div>
+ <div id="loading" role="status" hidden>Carregando o corredor…</div>
+ <section id="menu">
+  <header>
+   <a class="circle" href="/" aria-label="Voltar ao site"><svg viewBox="0 0 24 24"><use href="#home"/></svg></a>
+   <small class="tag">WEB <b>BETA</b></small>
+   <button class="circle" id="audio" aria-label="Som"><svg viewBox="0 0 24 24"><use href="#sound"/></svg></button>
+  </header>
+  <div class="brand">
+   <h1>VELOX<span>SP<em>+</em></span></h1>
+   <strong><svg viewBox="0 0 24 24"><use href="#pin"/></svg> BARCELONA</strong>
+  </div>
+  <div class="dock">
+   <div class="rack">
+    <button class="circle" id="closet" aria-label="Acessórios"><svg viewBox="0 0 24 24"><use href="#shirt"/></svg></button>
+    <div class="best">RECORDE SOLO <b id="best">0 m</b></div>
+    <button class="circle" id="helpBtn" aria-label="Como jogar"><svg viewBox="0 0 24 24"><use href="#help"/></svg></button>
+   </div>
+   <button class="play action" id="soloBtn"><svg viewBox="0 0 24 24"><use href="#play"/></svg>Jogar Solo</button>
+   <div class="row">
+    <button class="action" id="botBtn"><svg viewBox="0 0 24 24"><use href="#bot"/></svg>X1 Bot</button>
+    <button class="action" id="netBtn"><svg viewBox="0 0 24 24"><use href="#users"/></svg>X1 Online</button>
+   </div>
+   <div id="sub">Deslize para desviar, pular e rolar</div>
+  </div>
+ </section>
+ <section id="hud" hidden>
+  <header>
+   <button class="circle" id="stop" aria-label="Pausar ou sair"><svg viewBox="0 0 24 24"><use href="#pause"/></svg></button>
+   <div class="watch"><b id="clock">00:00.00</b><small id="meters"></small></div>
+   <div id="stat"></div>
+  </header>
+  <div id="score" hidden><span id="you">Você</span><b id="points"></b><span id="they"></span></div>
+  <div id="notice"></div><div id="count"></div><div id="tip"></div>
+ </section>
+ <div id="shade" hidden>
+  <section id="card" role="dialog" aria-modal="true" aria-labelledby="heading">
+   <button class="circle" id="close" aria-label="Fechar"><svg viewBox="0 0 24 24"><use href="#x"/></svg></button>
+   <small id="kicker"></small><h2 id="heading"></h2><div id="content"></div>
+  </section>
+ </div>
+ <noscript>Ative o JavaScript para jogar.</noscript>
+</main>
+<script src="/play/world.js"></script>
+<script src="/play/game.js"></script>
+<script src="/play/online.js"></script>
+</body></html>
